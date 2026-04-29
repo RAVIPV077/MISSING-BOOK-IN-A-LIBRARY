@@ -1,0 +1,70 @@
+body {
+    font-family: Arial;
+    text-align: center;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+}
+
+/* Grid */
+.grid {
+    display: grid;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 30px;
+    perspective: 800px; /* enables 3D */
+}
+
+/* Book (input styled as book) */
+.grid input {
+    width: 60px;
+    height: 90px;
+    border: none;
+    border-radius: 6px;
+    text-align: center;
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
+
+    /* 3D look */
+    transform: rotateY(-10deg);
+    transform-style: preserve-3d;
+
+    /* Book design */
+    background: linear-gradient(
+        to right,
+        #1a252f 0%,      /* spine shadow */
+        #1a252f 12%,
+        #2c3e50 12%,     /* spine */
+        #2c3e50 18%,
+        #3498db 18%,     /* cover */
+        #3498db 100%
+    );
+
+    /* Depth shadow */
+    box-shadow: 
+        3px 3px 8px rgba(0,0,0,0.5),
+        inset -4px 0 6px rgba(0,0,0,0.4);
+
+    transition: all 0.3s ease;
+}
+
+/* Hover = book pops out */
+.grid input:hover {
+    transform: rotateY(0deg) scale(1.1);
+    box-shadow: 
+        6px 6px 15px rgba(0,0,0,0.7),
+        inset -5px 0 8px rgba(0,0,0,0.5);
+}
+
+/* Focus glow */
+.grid input:focus {
+    outline: none;
+    box-shadow: 0 0 12px #00c6ff;
+}
+
+/* Remove number arrows */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
